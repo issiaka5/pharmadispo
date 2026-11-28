@@ -428,6 +428,29 @@ section:not([hidden]){animation:up .3s ease-out}
 <div id="sel2">Choisissez un tarif ci-dessus.</div>
 <div class="num"><span>0574147375</span><button id="cpb2" class="bt sm" onclick="cp('0574147375','cpb2')">Copier</button></div>
 <p style="font-size:.85rem">Envoyez le montant à ce numéro depuis votre application ou votre menu MTN Money.</p>
+<div class="regf" id="regf">
+  <h2 class="sh" style="margin-top:0">Inscrire ma pharmacie</h2>
+  <p>Remplissez ce formulaire. Nous vous contactons par e-mail pour confirmer.</p>
+  <form onsubmit="envoyerInscription(event)">
+    <label>Nom de la pharmacie *</label>
+    <input type="text" id="insNom" required>
+    <label>Ville *</label>
+    <input type="text" id="insVille" required>
+    <label>Téléphone *</label>
+    <input type="tel" id="insTel" required>
+    <label>E-mail *</label>
+    <input type="email" id="insEmail" required>
+    <label>Offre choisie *</label>
+    <select id="insOffre" required>
+      <option value="">-- Choisissez --</option>
+      <option value="Starter - 5 000 FCFA">Starter (5 000 FCFA/mois)</option>
+      <option value="Pro - 15 000 FCFA">Pro (15 000 FCFA/mois)</option>
+      <option value="Réseau - 40 000 FCFA">Réseau (40 000 FCFA/mois)</option>
+    </select>
+    <label>Référence de paiement (Optionnel)</label>
+    <input type="text" id="insRef" placeholder="Ex: WV-123456">
+    <button type="submit" class="btn" style="background:#1E8E3E; color:white; padding:12px; width:100%; border:none; border-radius:8px; font-weight:bold; margin-top:15px;">Envoyer mon inscription</button>
+  </form>
 </div>
 <a class="share" id="shr2" href="#" target="_blank" rel="noopener">Un pharmacien parmi vos contacts ? Partagez-lui cette page</a>
 <div id="pfaq"><h2 class="sh">Questions de pharmaciens</h2>
