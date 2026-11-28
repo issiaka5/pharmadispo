@@ -1056,10 +1056,53 @@ document.addEventListener('DOMContentLoaded', () => {
       if (savedPrice) input.value = savedPrice;
       input.addEventListener('input', () => {
         localStorage.setItem('pharmadispo_' + input.id, input.value);
-      });
-    });
-  }
-});
+      <!-- METS TOUT CE CODE JUSTE AVANT </body> -->
+<script>
+// 1. Ta fonction d'inscription
+function envoyerInscription(e) {
+  e.preventDefault();
+  const nom = document.getElementById('insNom').value;
+  const ville = document.getElementById('insVille').value;
+  const tel = document.getElementById('insTel').value;
+  const email = document.getElementById('insEmail').value;
+  const offre = document.getElementById('insOffre').value;
+  const ref = document.getElementById('insRef').value;
 
-</script>}/body>
+  const sujet = encodeURIComponent("Nouvelle inscription Pharmacie : " + nom);
+  const saut = "%0D%0A"; 
+  
+  const corps = 
+    encodeURIComponent("Nom de la pharmacie : " + nom) + saut +
+    encodeURIComponent("Ville : " + ville) + saut +
+    encodeURIComponent("Téléphone : " + tel) + saut +
+    encodeURIComponent("E-mail : " + email) + saut +
+    encodeURIComponent("Offre choisie : " + offre) + saut +
+    encodeURIComponent("Référence de paiement : " + (ref || "Non fournie")) + saut + saut +
+    encodeURIComponent("Premier mois offert.");
+
+  window.location.href = "mailto:issiakadjeme5@gmail.com?subject=" + sujet + "&body=" + corps;
+  alert("Votre application e-mail va s'ouvrir. Veuillez envoyer le message pour finaliser votre inscription.");
+}
+
+// 2. Ta fonction de paiement (boutons verts)
+function envoyerPreuvePaiement(moyen) {
+  const nomPharma = prompt("Veuillez entrer le nom de votre pharmacie (pour vérifier le paiement) :");
+  
+  if (nomPharma && nomPharma.trim() !== "") {
+    const sujet = encodeURIComponent("Preuve de paiement " + moyen + " - " + nomPharma);
+    const saut = "%0D%0A"; 
+    
+    const corps = 
+      encodeURIComponent("Bonjour PharmaDispo,") + saut + saut +
+      encodeURIComponent("Je viens d'effectuer le paiement via " + moyen + " pour l'inscription de ma pharmacie.") + saut + saut +
+      encodeURIComponent("Nom de la pharmacie : " + nomPharma) + saut +
+      encodeURIComponent("Moyen de paiement : " + moyen) + saut + saut +
+      encodeURIComponent("Merci de me confirmer la bonne réception.") + saut + saut +
+      encodeURIComponent("(N'oubliez pas de joindre la capture d'écran de la transaction dans ce mail avant d'envoyer)");
+      
+    window.location.href = "mailto:issiakadjeme5@gmail.com?subject=" + sujet + "&body=" + corps;
+  }
+}
+</script>
+  </body>
 </html>
