@@ -978,11 +978,12 @@ function envoyerPreuvePaiement(moyen) {
       encodeURIComponent("Nom de la pharmacie : " + nomPharma) + saut +
       encodeURIComponent("Moyen de paiement : " + moyen) + saut + saut +
       encodeURIComponent("Merci de me confirmer la bonne réception.") + saut + saut +
-      encodeURIComponent("(N'oubliez pas de joindre la capture d'écran de la transaction dans ce mail avant d'envoyer)");
-     <!-- Nouveau bloc Témoignages -->
-<h2 style="text-align: center; margin: 40px 0 20px;">Ils nous font confiance</h2>
-<div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
-  <div style="background: white; border: 1px solid #eee; padding: 20px; border-radius: 10px; max-width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+          encodeURIComponent("(N'oubliez pas de joindre la capture d'écran de la transaction dans ce mail avant d'envoyer)");
+    
+    window.location.href = "mailto:issiakadjeme5@gmail.com?subject=" + sujet + "&body=" + corps;
+  } // Ferme le if (nomPharma...)
+} // Ferme la fonction envoyerPreuvePaiement
+</script>
     <p style="font-style: italic; color: #555;">"Depuis que j'ai pris l'offre Pro, je reçois au moins 5 appels de clients par jour. C'est rentabilisé dès la première semaine."</p>
     <p style="font-weight: bold; margin-top: 10px; color: #1E8E3E;">- Pharmacie de la Riviera</p>
   </div>
