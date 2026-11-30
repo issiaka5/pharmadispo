@@ -219,7 +219,19 @@ section:not([hidden]) { animation: up 0.4s ease-out; }
 <div class="w">
 <section id="s1">
 <div class="steps"><div><i>1</i><b>Cherchez</b><span>un produit</span></div><div><i>2</i><b>Comparez</b><span>les prix</span></div><div><i>3</i><b>Appelez</b><span>la pharmacie</span></div></div>
-<div id="land"><h2 class="sh">Pourquoi PharmaDispo ?</h2>
+<div class="w" style="margin-top: -30px; position: relative; z-index: 10;">
+  <!-- Bouton pour les clients -->
+  <button onclick="tab(1)" style="width: 100%; padding: 20px; border-radius: 16px; background: var(--sf); color: var(--ink); border: 2px solid var(--ln); font: 800 1.1rem var(--hd); box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin-bottom: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s;">
+    <span>Je cherche un médicament</span>
+    <span style="color: var(--ac);">➔</span>
+  </button>
+
+  <!-- Bouton pour les pharmaciens -->
+  <button onclick="tab(3)" style="width: 100%; padding: 20px; border-radius: 16px; background: var(--tint); color: var(--ac); border: 2px solid var(--ac); font: 800 1.1rem var(--hd); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: transform 0.2s;">
+    <span>Je suis pharmacien (S'abonner)</span>
+    <span>➔</span>
+  </button>
+</div><div id="land"><h2 class="sh">Pourquoi PharmaDispo ?</h2>
 <div class="bn"><div><b>Recherche rapide</b><span>Tapez un nom et voyez les pharmacies qui le proposent.</span></div><div><b>Prix comparés</b><span>Le moins cher est mis en avant pour chaque produit.</span></div><div><b>Un appui pour appeler</b><span>Téléphone et itinéraire sur chaque pharmacie.</span></div><div><b>Partout en Côte d’Ivoire</b><span>105 pharmacies à Abidjan et dans les régions.</span></div></div>
 <h2 class="sh">Les plus recherchés </h2><div class="pop" id="popl"></div>
 <div id="pt"><h2 class="sh">Pharmacies partenaires</h2><div id="ptl"></div></div>
