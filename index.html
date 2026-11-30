@@ -913,11 +913,22 @@ $("shr2").href="https://wa.me/?text="+encodeURIComponent("Pharmaciens : PharmaDi
 setupReg();
 renderPrices();
 chips();search();
+} // <-- L'accolade qui ferme la fonction principale de ton site
+
+// Fonction pour gérer les onglets du menu
+function tab(n) {
+  document.querySelectorAll('section').forEach(s => s.hidden = true);
+  document.getElementById('s' + n).hidden = false;
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById('t' + n).classList.add('on');
+}
+</script>
+
 <!-- BOUTON FLOTTANT -->
 <div id="stk"><span>1er mois offert</span><button onclick="tab(3)">Je m'inscris</button></div>
 <button id="top" aria-label="Retour en haut de la page">↑</button>
 
-<!-- TÉMOIGNAGES (HTML normal) -->
+<!-- TÉMOIGNAGES -->
 <h2 style="text-align: center; margin: 40px 0 20px;">Ils nous font confiance</h2>
 <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
   <div style="background: white; border: 1px solid #eee; padding: 20px; border-radius: 10px; max-width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
@@ -933,32 +944,23 @@ chips();search();
 <!-- FORMULAIRE D'INSCRIPTION -->
 <div class="regf" id="regf">
   <h2 class="sh" style="margin-top:0">Inscrire ma pharmacie</h2>
-  <p>Remplissez ce formulaire. Nous vous contactons par e-mail pour confirmer.</p>
   <form onsubmit="envoyerInscription(event)">
-    <label>Nom de la pharmacie *</label>
-    <input type="text" id="insNom" required>
-    <label>Ville *</label>
-    <input type="text" id="insVille" required>
-    <label>Téléphone *</label>
-    <input type="tel" id="insTel" required>
-    <label>E-mail *</label>
-    <input type="email" id="insEmail" required>
+    <label>Nom de la pharmacie *</label><input type="text" id="insNom" required>
+    <label>Ville *</label><input type="text" id="insVille" required>
+    <label>Téléphone *</label><input type="tel" id="insTel" required>
+    <label>E-mail *</label><input type="email" id="insEmail" required>
     <label>Offre choisie *</label>
     <select id="insOffre" required>
-      <option value="">-- Choisissez --</option>
-      <option value="Starter - 5 000 FCFA">Starter (5 000 FCFA/mois)</option>
-      <option value="Pro - 15 000 FCFA">Pro (15 000 FCFA/mois)</option>
-      <option value="Réseau - 40 000 FCFA">Réseau (40 000 FCFA/mois)</option>
+      <option value="">-- Choisir --</option>
+      <option value="Starter">Starter (5 000 FCFA)</option>
+      <option value="Pro">Pro (15 000 FCFA)</option>
     </select>
-    <label>Référence de paiement (Optionnel)</label>
-    <input type="text" id="insRef" placeholder="Ex: WV-123456">
-    <button type="submit" class="btn" style="background:#1E8E3E; color:white; padding:12px; width:100%; border:none; border-radius:8px; font-weight:bold; margin-top:15px;">Envoyer mon inscription</button>
+    <button type="submit" class="btn" style="background:#1E8E3E; color:white; padding:12px; margin-top:15px; border-radius:8px; width:100%;">Envoyer mon inscription</button>
   </form>
 </div>
 
-<!-- TES SCRIPTS (PROPRES ET FERMÉS) -->
+<!-- LE SCRIPT D'INSCRIPTION ET DE PAIEMENT -->
 <script>
-// 1. Fonction d'inscription
 function envoyerInscription(e) {
   e.preventDefault();
   const nom = document.getElementById('insNom').value;
@@ -966,89 +968,38 @@ function envoyerInscription(e) {
   const tel = document.getElementById('insTel').value;
   const email = document.getElementById('insEmail').value;
   const offre = document.getElementById('insOffre').value;
-  const ref = document.getElementById('insRef').value;
 
-  const sujet = encodeURIComponent("Nouvelle inscription Pharmacie : " + nom);
+  const sujet = encodeURIComponent("Inscription Pharmacie : " + nom);
   const saut = "%0D%0A"; 
-  
-  const corps = 
-    encodeURIComponent("Nom : " + nom) + saut +
-    encodeURIComponent("Ville : " + ville) + saut +
-    encodeURIComponent("Tel : " + tel) + saut +
-    encodeURIComponent("Email : " + email) + saut +
-    encodeURIComponent("Offre : " + offre) + saut +
-    encodeURIComponent("Référence : " + (ref || "Non fournie"));
+  const corps = encodeURIComponent("Nom : " + nom) + saut + encodeURIComponent("Ville : " + ville) + saut + encodeURIComponent("Tel : " + tel) + saut + encodeURIComponent("Email : " + email) + saut + encodeURIComponent("Offre : " + offre);
 
   window.location.href = "mailto:issiakadjeme5@gmail.com?subject=" + sujet + "&body=" + corps;
   alert("Votre application e-mail va s'ouvrir.");
 }
 
-// 2. Fonction de paiement
 function envoyerPreuvePaiement(moyen) {
-  const nomPharma = prompt("Nom de votre pharmacie (pour vérifier le paiement) :");
-  if (nomPharma && nomPharma.trim() !== "") {
+  const nomPharma = prompt("Nom de votre pharmacie :");
+  if (nomPharma) {
     const sujet = encodeURIComponent("Paiement " + moyen + " - " + nomPharma);
-    const saut = "%0D%0A"; 
     const corps = encodeURIComponent("Je viens de payer via " + moyen + " pour la pharmacie : " + nomPharma);
     window.location.href = "mailto:issiakadjeme5@gmail.com?subject=" + sujet + "&body=" + corps;
   }
 }
 </script>
 
+<!-- SCRIPT DES PRODUITS -->
 <script>
-// 3. TES PRODUITS
 const mesProduits = [
   { id: "paracetamol", nom: "Paracétamol 500mg", categorie: "Douleur et fièvre", prix: 1500 },
   { id: "artemether", nom: "Artéméther-Luméfantrine", categorie: "Paludisme", prix: 3500 },
-  { id: "amoxicilline", nom: "Amoxicilline 1g", categorie: "Infections", prix: 2800 },
-  { id: "ibuprofene", nom: "Ibuprofène 400mg", categorie: "Douleur et fièvre", prix: 1200 },
-  { id: "smecta", nom: "Smecta", categorie: "Estomac et digestion", prix: 2000 },
-  { id: "vitamine-c", nom: "Vitamine C", categorie: "Vitamines et énergie", prix: 1000 }
+  { id: "amoxicilline", nom: "Amoxicilline 1g", categorie: "Infections", prix: 2800 }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
   const containerClient = document.getElementById('liste-produits-client');
-  const containerPharma = document.getElementById('liste-produits-pharmacie');
-
-  // Affichage côté client
   if (containerClient) {
     mesProduits.forEach(prod => {
-      containerClient.innerHTML += `
-        <div class="product-card" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;">
-          <h3>${prod.nom}</h3>
-          <p style="color:#666; font-size:14px;">${prod.categorie}</p>
-          <p style="font-weight:bold; color:#1E8E3E;">${prod.prix} FCFA</p>
-          <button class="btn-buy" onclick="alert('Veuillez appeler la pharmacie pour confirmer le stock.')" style="background:#1E7B3F; color:white; padding:8px 12px; border:none; border-radius:5px; cursor:pointer;">Voir les pharmacies</button>
-        </div>
-      `;
-    });
-  }
-
-  // Affichage Espace Pharmacie
-  if (containerPharma) {
-    mesProduits.forEach(prod => {
-      containerPharma.innerHTML += `
-        <div class="pharmacy-row" style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #eee;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-            <input type="checkbox" class="stock-check" id="prod-${prod.id}" data-nom="${prod.nom}">
-            ${prod.nom}
-          </label>
-          <input type="number" placeholder="Prix FCFA" class="price-input" id="price-${prod.id}" style="width:100px; padding:5px; border:1px solid #ccc; border-radius:5px;">
-        </div>
-      `;
-    });
-
-    // Sauvegarde
-    document.querySelectorAll('.stock-check').forEach(cb => {
-      const saved = localStorage.getItem('pharmadispo_' + cb.id);
-      if (saved === 'true') cb.checked = true;
-      cb.addEventListener('change', () => localStorage.setItem('pharmadispo_' + cb.id, cb.checked));
-    });
-
-    document.querySelectorAll('.price-input').forEach(input => {
-      const savedPrice = localStorage.getItem('pharmadispo_' + input.id);
-      if (savedPrice) input.value = savedPrice;
-      input.addEventListener('input', () => localStorage.setItem('pharmadispo_' + input.id, input.value));
+      containerClient.innerHTML += `<div class="product-card" style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:8px;"><h3>${prod.nom}</h3><p>${prod.categorie}</p><p><b>${prod.prix} FCFA</b></p></div>`;
     });
   }
 });
