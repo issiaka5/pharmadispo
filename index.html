@@ -339,6 +339,14 @@ body.t3{padding-bottom:170px}
 .rdone li.dn::before{background:var(--ac);color:#fff;content:"✓"}
 .rdone .ob{width:auto;flex:none;margin:0 6px 6px 0;padding:9px 14px}
 .rmem{margin:14px 0 0;font-size:.8rem}
+.rmem a{color:var(--ac);font-weight:700}
+.regf [aria-invalid="true"]{border-color:#B42318!important;box-shadow:3px 3px 0 #B42318!important}
+body.inreg #stk{display:none!important}
+.rs:focus{outline:none}
+.rdone .jn{margin:0 0 10px;width:100%}
+.regf{position:relative}
+.regf::after{content:"1er mois offert";position:absolute;top:-15px;right:16px;background:var(--or);color:#2A1700;border:2.5px solid var(--ol);border-radius:99px;padding:4px 12px;font:800 .78rem var(--bd);box-shadow:2px 2px 0 var(--ol)}
+.rsub{margin:0 0 6px;font-size:.92rem}
 @keyframes up{from{opacity:0;transform:translateY(8px)}}
 section:not([hidden]){animation:up .3s ease-out}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -431,36 +439,37 @@ section:not([hidden]){animation:up .3s ease-out}
 <div class="ro"><div><span>Ventes en plus par mois</span><b id="ro1">60 000 FCFA</b></div><div><span>Abonnement Pro par mois</span><b id="ro2">15 000 FCFA</b></div><div class="net"><span>Ventes en plus après abonnement</span><b id="ro3">45 000 FCFA</b></div></div>
 <p class="m" style="margin:10px 0 0">Estimation avec vos propres chiffres, ce n’est pas une promesse de résultat.</p></div>
 <div class="regf" id="regf"><h2 class="sh" style="margin-top:0">Inscrire ma pharmacie</h2>
+<p class="m rsub">3 petites étapes, moins d’une minute. Le premier mois est offert.</p>
 <ol class="rprog" id="rprog"><li class="on">Pharmacie</li><li>Offre</li><li>Envoi</li></ol>
 <div class="rs" id="rs1">
-<label for="rgN">Nom de la pharmacie *</label><input type="text" id="rgN" autocomplete="off" placeholder="Tapez le nom pour la retrouver">
+<label for="rgN">Nom de la pharmacie *</label><input type="text" id="rgN" autocomplete="off" maxlength="80" enterkeyhint="next" aria-required="true" placeholder="Tapez le nom pour la retrouver">
 <div id="rsg" class="rsg"></div>
-<label for="rgV">Ville *</label><input type="text" id="rgV" autocomplete="address-level2">
-<label for="rgT">Téléphone *</label><input type="tel" id="rgT" inputmode="tel" placeholder="Ex : 07 00 00 00 00" autocomplete="tel">
-<p class="rerr" id="rerr1" hidden></p>
+<label for="rgV">Ville *</label><input type="text" id="rgV" autocomplete="address-level2" placeholder="Ex : Cocody, Bouaké, Daloa" maxlength="60" enterkeyhint="next" aria-required="true">
+<label for="rgT">Téléphone *</label><input type="tel" id="rgT" inputmode="tel" maxlength="20" enterkeyhint="next" aria-required="true" placeholder="Ex : 07 00 00 00 00" autocomplete="tel">
+<p class="rerr" id="rerr1" role="alert" hidden></p>
 <button class="jn" onclick="regNext(1)">Suivant</button>
 </div>
 <div class="rs" id="rs2" hidden>
 <label for="rgO">Offre</label><select id="rgO" onchange="updSum()"><option value="Starter">Starter : 5 000 FCFA par mois</option><option value="Pro" selected>Pro : 15 000 FCFA par mois</option><option value="Réseau">Réseau : 40 000 FCFA par mois</option></select>
 <label for="rgB">Facturation</label><select id="rgB" onchange="updSum()"><option value="m">Mensuelle</option><option value="a">Annuelle (2 mois offerts)</option></select>
 <div class="rsum" id="rsum"></div>
-<label for="rgR">Nom du responsable (facultatif)</label><input type="text" id="rgR" autocomplete="name">
-<label for="rgE">Email pour la confirmation (facultatif)</label><input type="email" id="rgE" autocomplete="email" inputmode="email" placeholder="exemple@gmail.com">
-<p class="rerr" id="rerr2" hidden></p>
+<label for="rgR">Nom du responsable (facultatif)</label><input type="text" id="rgR" autocomplete="name" maxlength="60" enterkeyhint="next">
+<label for="rgE">Email pour la confirmation (facultatif)</label><input type="email" id="rgE" autocomplete="email" inputmode="email" maxlength="80" enterkeyhint="done" placeholder="exemple@gmail.com">
+<p class="rerr" id="rerr2" role="alert" hidden></p>
 <div class="rnav"><button class="ob" onclick="regGo(1)">Retour</button><button class="jn" onclick="regNext(2)">Suivant</button></div>
 </div>
 <div class="rs" id="rs3" hidden>
 <div class="rrec" id="rrec"></div>
 <input type="text" id="rgH" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
 <p class="m" style="margin:14px 0 0;font-size:.8rem">En envoyant ce formulaire, vous acceptez que PharmaDispo vous contacte à propos de votre inscription.</p>
-<p id="rerr" class="rerr" hidden></p>
+<p id="rerr" class="rerr" role="alert" hidden></p>
 <button class="jn" id="rsend" onclick="submitReg()">S’inscrire par Gmail</button>
 <button class="ob" id="rgm" onclick="submitReg('mail')" style="margin-top:10px" hidden>Envoyer plutôt par Gmail</button>
 <button class="ob" id="rwa" onclick="submitReg(true)" style="margin-top:10px">Envoyer plutôt par WhatsApp</button>
 <button class="ob" onclick="regGo(2)" style="margin-top:10px">Modifier mes informations</button>
 <p class="m" id="rok" hidden></p>
 </div>
-<div class="rdone" id="rdone" hidden></div>
+<div class="rdone" id="rdone" role="status" hidden></div>
 <p class="m rmem" id="rmem">Vos informations sont mémorisées sur cet appareil. <a href="#" id="rclr">Effacer</a></p>
 </div>
 <h2 class="sh">Payer l’abonnement</h2>
@@ -691,37 +700,41 @@ drawQR();
 var curPlan=null,billing="m",mine=null;
 var CONTACT_MAIL="issiakadjeme5@gmail.com";
 function mob(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}
-function mailUrl(sub,body){var q=encodeURIComponent(sub),b=encodeURIComponent(body);return mob()?"mailto:"+CONTACT_MAIL+"?subject="+q+"&body="+b:"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONTACT_MAIL)+"&su="+q+"&body="+b}
-function openMail(sub,body){var u=mailUrl(sub,body);window.lastMailUrl=u;if(mob())location.href=u;else window.open(u,"_blank","noopener")}
+function mailUrl(sub,body,cc){var q=encodeURIComponent(sub),b=encodeURIComponent(body),c=cc?"&cc="+encodeURIComponent(cc):"";return mob()?"mailto:"+CONTACT_MAIL+"?subject="+q+"&body="+b+c:"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(CONTACT_MAIL)+c+"&su="+q+"&body="+b}
+function openMail(sub,body,cc){var u=mailUrl(sub,body,cc);window.lastMailUrl=u;if(mob())location.href=u;else window.open(u,"_blank","noopener")}
 function copyText(t,done){try{navigator.clipboard.writeText(t).then(done,function(){window.prompt("Copiez ce message :",t)})}catch(e){window.prompt("Copiez ce message :",t)}}
 function fillReg(h){if(h){$("rgN").value=h.n;$("rgV").value=h.c;if(!$("rgT").value)$("rgT").value=h.t.split(" / ")[0];regSave()}if(curPlan){$("rgO").value=curPlan.n;$("rgB").value=curPlan.b}updSum()}
 function goReg(h){tab(3);fillReg(h);regGo(1);setTimeout(function(){$("regf").scrollIntoView({behavior:"smooth",block:"start"});var e=!$("rgN").value?$("rgN"):(!$("rgV").value?$("rgV"):(!$("rgT").value?$("rgT"):null));if(e)e.focus({preventScroll:true})},80)}
-function regBody(){var n=$("rgN").value.trim(),v=$("rgV").value.trim(),t=$("rgT").value.trim(),r=$("rgR").value.trim();
-return "Bonjour,\n\nJe souhaite inscrire ma pharmacie sur PharmaDispo (premier mois offert).\n\nPharmacie : "+n+"\nVille : "+v+"\nTéléphone : "+t+"\nResponsable : "+(r||"—")+"\nOffre choisie : "+$("rgO").value+($("rgB").value==="a"?" (annuel)":" (mensuel)")+"\n\nMerci de me confirmer l’activation de ma fiche."}
+function regBody(){var d=regData(),m=prices()[d.offre]||0,a=d.facturation==="Annuelle",p=fmt(a?m*10:m).replace(/\u202f/g," ");
+return "Bonjour,\n\nJe souhaite inscrire ma pharmacie sur PharmaDispo.\n\nPHARMACIE\n- Nom : "+d.pharmacie+"\n- Ville : "+d.ville+"\n- Téléphone : "+d.telephone+"\n- Responsable : "+(d.responsable||"non précisé")+"\n- Email : "+(d.email||"non précisé")+"\n\nOFFRE CHOISIE\n- Offre : "+d.offre+" ("+d.facturation.toLowerCase()+")\n- Premier mois offert, puis "+p+(a?" par an":" par mois")+"\n\nMerci de me confirmer l’activation de ma fiche.\n\nEnvoyé depuis le site PharmaDispo"}
 var SHEET_URL="";
-function postSheet(type,d){if(!SHEET_URL)return Promise.reject(new Error("no-sheet"));d.type=type;d.source="site";return fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d)})}
+var SEND_TIMEOUT=12000;
+function postSheet(type,d){if(!SHEET_URL)return Promise.reject(new Error("no-sheet"));d.type=type;d.source="site";var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},SEND_TIMEOUT);
+return new Promise(function(res,rej){var to=setTimeout(function(){rej(new Error("timeout"))},SEND_TIMEOUT+300);fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(d),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);clearTimeout(to);res(r)},function(e){clearTimeout(t);clearTimeout(to);rej(e)})})}
 function regData(){return{pharmacie:$("rgN").value.trim(),ville:$("rgV").value.trim(),telephone:$("rgT").value.trim(),email:$("rgE").value.trim(),responsable:$("rgR").value.trim(),offre:$("rgO").value,facturation:$("rgB").value==="a"?"Annuelle":"Mensuelle"}}
-function mailReg(n,v,body){openMail("Inscription PharmaDispo – "+n+" ("+v+")",body);var ok=$("rok");ok.hidden=false;ok.innerHTML='Votre message est prêt dans Gmail : appuyez sur <b>Envoyer</b>. Rien ne s’est ouvert ? <a href="#" id="rcp">Copier le message</a>';
-$("rcp").onclick=function(e){e.preventDefault();var a=this;copyText("À : "+CONTACT_MAIL+"\nObjet : Inscription PharmaDispo – "+n+" ("+v+")\n\n"+body,function(){a.textContent="Message copié ✓"})}}
+function mailReg(n,v,body){var em=$("rgE").value.trim(),sub="Inscription PharmaDispo – "+n+" ("+v+") – "+$("rgO").value;openMail(sub,body,emailOk(em)&&em?em:"");var ok=$("rok");ok.hidden=false;ok.innerHTML='Votre message est prêt dans Gmail : appuyez sur <b>Envoyer</b>.'+(em?' Une copie sera envoyée à <b>'+em.replace(/</g,"&lt;")+'</b>.':'')+' Rien ne s’est ouvert ? <a href="#" id="rcp">Copier le message</a>';
+$("rcp").onclick=function(e){e.preventDefault();var a=this;copyText("À : "+CONTACT_MAIL+(em?"\nCc : "+em:"")+"\nObjet : "+sub+"\n\n"+body,function(){a.textContent="Message copié ✓"})}}
 function prices(){var m={};document.querySelectorAll(".pk").forEach(function(p){m[p.dataset.n]=+p.dataset.m});return m}
 function updSum(){var o=$("rgO").value,a=$("rgB").value==="a",m=prices()[o]||0,t=a?m*10:m;$("rsum").innerHTML='<b>'+o+' · '+(a?'Annuelle':'Mensuelle')+'</b><br>1er mois offert. Ensuite : <b>'+fmt(t)+'</b> '+(a?'par an (2 mois offerts)':'par mois')+'.'}
 function phoneOk(t){var d=t.replace(/\D/g,"");if(d.indexOf("225")===0&&d.length===13)d=d.slice(3);return d.length===10||d.length===8}
 function emailOk(e){return !e||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)}
-function errAt(id,msg,focus){var e=$(id);e.hidden=false;e.textContent=msg;if(focus)$(focus).focus()}
-function regGo(n){for(var i=1;i<=3;i++)$("rs"+i).hidden=i!==n;var li=$("rprog").children;for(var k=0;k<3;k++)li[k].className=k+1===n?"on":(k+1<n?"dn":"");$("rdone").hidden=true;$("rprog").hidden=false;$("rmem").hidden=false;if(n===3)recap();if(n===2)updSum()}
-function regValid(){var N=$("rgN").value.trim(),V=$("rgV").value.trim(),T=$("rgT").value.trim();if(!N||!V||!T||!phoneOk(T))return 1;if(!emailOk($("rgE").value.trim()))return 2;return 0}
+function errAt(id,msg,focus){var e=$(id);e.hidden=false;e.textContent=msg;if(focus){var f=$(focus);f.setAttribute("aria-invalid","true");f.focus()}}
+function regGo(n,quiet){for(var i=1;i<=3;i++)$("rs"+i).hidden=i!==n;var li=$("rprog").children;for(var k=0;k<3;k++){li[k].className=k+1===n?"on":(k+1<n?"dn":"");if(k+1===n)li[k].setAttribute("aria-current","step");else li[k].removeAttribute("aria-current")}$("rdone").hidden=true;$("rprog").hidden=false;$("rmem").hidden=false;if(n===3)recap();if(n===2)updSum();
+if(!quiet){var st=$("rs"+n);st.setAttribute("tabindex","-1");st.focus({preventScroll:true});$("regf").scrollIntoView({behavior:"smooth",block:"start"})}}
+function regValid(){var N=$("rgN").value.trim(),V=$("rgV").value.trim(),T=$("rgT").value.trim();if(N.length<3||V.length<2||!T||!phoneOk(T))return 1;if(!emailOk($("rgE").value.trim()))return 2;return 0}
 function regNext(n){if(n===1){var N=$("rgN").value.trim(),V=$("rgV").value.trim(),T=$("rgT").value.trim();$("rerr1").hidden=true;
-if(!N)return errAt("rerr1","Indiquez le nom de la pharmacie.","rgN");if(!V)return errAt("rerr1","Indiquez la ville.","rgV");if(!T)return errAt("rerr1","Indiquez un numéro de téléphone.","rgT");if(!phoneOk(T))return errAt("rerr1","Ce numéro semble incorrect : il faut 8 ou 10 chiffres.","rgT");regGo(2)}
+if(N.length<3)return errAt("rerr1","Indiquez le nom de la pharmacie (3 lettres au moins).","rgN");if(V.length<2)return errAt("rerr1","Indiquez la ville.","rgV");if(!T)return errAt("rerr1","Indiquez un numéro de téléphone.","rgT");if(!phoneOk(T))return errAt("rerr1","Ce numéro semble incorrect : il faut 8 ou 10 chiffres.","rgT");regGo(2)}
 else{$("rerr2").hidden=true;if(!emailOk($("rgE").value.trim()))return errAt("rerr2","Cet email semble incorrect. Vérifiez-le ou laissez le champ vide.","rgE");regGo(3)}}
-function recap(){var d=regData(),rows=[["Pharmacie",d.pharmacie],["Ville",d.ville],["Téléphone",d.telephone],["Responsable",d.responsable||"—"],["Email",d.email||"—"],["Offre",d.offre+" · "+d.facturation]];
+function recap(){var d=regData(),rows=[["Pharmacie",d.pharmacie],["Ville",d.ville],["Téléphone",d.telephone],["Responsable",d.responsable||"—"],["Email",d.email||"—"],["Offre",d.offre+" · "+d.facturation],["Tarif","1er mois offert, puis "+(function(){var a=d.facturation==="Annuelle",m=prices()[d.offre]||0;return fmt(a?m*10:m).replace(/\u202f/g," ")+(a?" par an":" par mois")})()]];
 $("rrec").innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1].replace(/</g,"&lt;")+'</b></div>'}).join("")}
 function regSave(){try{localStorage.setItem("pd_reg",JSON.stringify({n:$("rgN").value,v:$("rgV").value,t:$("rgT").value,r:$("rgR").value,e:$("rgE").value}))}catch(e){}}
 function regLoad(){try{var d=JSON.parse(localStorage.getItem("pd_reg")||"null");if(d){$("rgN").value=d.n||"";$("rgV").value=d.v||"";$("rgT").value=d.t||"";$("rgR").value=d.r||"";$("rgE").value=d.e||""}}catch(e){}}
+function goPay(){var w=document.querySelector(".wv");if(w)w.scrollIntoView({behavior:"smooth"})}
 function regDone(){for(var i=1;i<=3;i++)$("rs"+i).hidden=true;$("rprog").hidden=true;$("rmem").hidden=true;var d=regData();
-$("rdone").hidden=false;$("rdone").innerHTML='<h3>Merci, votre inscription est enregistrée.</h3><p>Nous vous contactons très vite au <b>'+d.telephone.replace(/</g,"&lt;")+'</b>'+(d.email?' ou par email à <b>'+d.email.replace(/</g,"&lt;")+'</b>':'')+'.</p><ol><li class="dn">Inscription envoyée</li><li>Activation de votre fiche</li><li>Votre pharmacie apparaît en tête des résultats</li></ol><button class="ob" onclick="regGo(3)">Modifier ma demande</button> <button class="ob" onclick="tab(1)">Retour à l’accueil</button>'}
+$("rdone").hidden=false;$("rdone").innerHTML='<h3>Merci, votre inscription est enregistrée.</h3><p>Nous vous contactons très vite au <b>'+d.telephone.replace(/</g,"&lt;")+'</b>'+(d.email?' ou par email à <b>'+d.email.replace(/</g,"&lt;")+'</b>':'')+'.</p><ol><li class="dn">Inscription envoyée</li><li>Activation de votre fiche</li><li>Votre pharmacie apparaît en tête des résultats</li></ol><button class="jn" onclick="goPay()">Choisir le moyen de paiement</button><button class="ob" onclick="regGo(3)">Modifier ma demande</button> <button class="ob" onclick="tab(1)">Retour à l’accueil</button>'}
 function submitReg(mode){var ok=$("rok"),er=$("rerr");
 var bad=regValid();if(bad){regGo(bad);regNext(bad);return}
-er.hidden=true;var n=$("rgN").value.trim(),v=$("rgV").value.trim(),em=$("rgE").value.trim(),body=regBody()+(em?"\nEmail : "+em:"");
+er.hidden=true;var n=$("rgN").value.trim(),v=$("rgV").value.trim(),em=$("rgE").value.trim(),body=regBody();
 if(mode===true){sendLead(body,$("rwa"));return}
 if(mode==="mail"||!SHEET_URL){mailReg(n,v,body);return}
 if($("rgH").value){regDone();return}
@@ -732,6 +745,12 @@ postSheet("inscription",regData()).then(function(){b.disabled=false;b.textConten
 $("rgN").addEventListener("input",function(){var q=norm(this.value.trim()),b=$("rsg");if(q.length<2){b.innerHTML="";return}var m=H.filter(function(h){return norm(h.n).indexOf(q)>=0}).slice(0,5);b.innerHTML=m.map(function(h){return '<button type="button" data-i="'+H.indexOf(h)+'">'+h.n+' <span>'+h.c+'</span></button>'}).join("")});
 $("rsg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var h=H[+b.dataset.i];$("rgN").value=h.n;$("rgV").value=h.c;$("rgT").value=h.t.split(" / ")[0];this.innerHTML="";regSave()});
 $("rclr").addEventListener("click",function(e){e.preventDefault();try{localStorage.removeItem("pd_reg")}catch(x){}["rgN","rgV","rgT","rgR","rgE"].forEach(function(id){$(id).value=""});regGo(1)});
+function fmtPhone(v){var d=v.replace(/\D/g,"");if(d.indexOf("225")===0&&d.length===13)d=d.slice(3);if(d.length===10)return d.replace(/(\d{2})(?=\d)/g,"$1 ");if(d.length===8)return d.replace(/(\d{2})(?=\d)/g,"$1 ");return v}
+$("rgT").addEventListener("blur",function(){this.value=fmtPhone(this.value.trim());regSave()});
+[["rgN",function(){$("rsg").innerHTML="";$("rgV").focus()}],["rgV",function(){$("rgT").focus()}],["rgT",function(){this.value=fmtPhone(this.value.trim());regNext(1)}],["rgR",function(){$("rgE").focus()}],["rgE",function(){regNext(2)}]].forEach(function(p){$(p[0]).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();p[1].call(this)}})});
+["rgN","rgV","rgT"].forEach(function(id){$(id).addEventListener("input",function(){this.removeAttribute("aria-invalid");$("rerr1").hidden=true})});
+$("rgE").addEventListener("input",function(){this.removeAttribute("aria-invalid");$("rerr2").hidden=true});
+(function(){if(!("IntersectionObserver" in window))return;new IntersectionObserver(function(en){document.body.classList.toggle("inreg",en[0].isIntersecting)},{threshold:0.15}).observe($("regf"))})();
 regLoad();updSum();
 function setupReg(){var b=$("rsend");if(SHEET_URL){b.textContent="S’inscrire maintenant";$("rgm").hidden=false}else{b.textContent="S’inscrire par Gmail"}}
 
