@@ -10,17 +10,30 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     let sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
 
-    if (sh.getLastRow() === 0) {
-      sh.appendRow(["Date", "Type", "Pharmacie", "Ville", "Téléphone", "Email", "Responsable", "Offre", "Facturation", "Détail"]);
-      sh.getRange(1, 1, 1, 10).setFontWeight("bold");
-      sh.setFrozenRows(1);
-    }
 
     // Nettoyage : limite la longueur et empêche qu'un texte soit lu comme une formule
     const clean = function (v) {
       v = String(v || "").slice(0, 300);
       return /^[=+\-@]/.test(v) ? "'" + v : v;
     };
+
+    // Suivi des appels, itinéraires et partages (sans email, onglet "Clics")
+    if (clean(p.type) === "clic") {
+      let cs = ss.getSheetByName("Clics") || ss.insertSheet("Clics");
+      if (cs.getLastRow() === 0) {
+        cs.appendRow(["Date", "Action", "Pharmacie", "Ville", "Produit"]);
+        cs.getRange(1, 1, 1, 5).setFontWeight("bold");
+        cs.setFrozenRows(1);
+      }
+      cs.appendRow([new Date(), clean(p.detail), clean(p.pharmacie), clean(p.ville), clean(p.produit)]);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (sh.getLastRow() === 0) {
+      sh.appendRow(["Date", "Type", "Pharmacie", "Ville", "Téléphone", "Email", "Responsable", "Offre", "Facturation", "Détail"]);
+      sh.getRange(1, 1, 1, 10).setFontWeight("bold");
+      sh.setFrozenRows(1);
+    }
 
     const row = sh.getLastRow() + 1;
     sh.getRange(row, 5).setNumberFormat("@");   // le téléphone reste du texte
